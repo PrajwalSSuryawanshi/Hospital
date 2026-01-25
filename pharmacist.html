@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pharmacist Panel</title>
+
+  <!-- QR CODE LIBRARY -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #eef2f5;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2, h3 {
+      margin-top: 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0 12px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    button {
+      padding: 8px 14px;
+      margin: 4px 0;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .add-btn { background-color: #28a745; }
+    .qr-btn { background-color: #007bff; }
+    .issue-btn { background-color: #dc3545; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th { background-color: #f4f4f4; }
+
+    .low { color: red; font-weight: bold; }
+    .ok { color: green; font-weight: bold; }
+
+    #qrcode { margin-top: 10px; text-align: center; }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="card">
+    <h2>Pharmacist Panel</h2>
+    <p><b>Hospital:</b> <span id="hospitalName"></span></p>
+  </div>
+
+  <!-- ADD MEDICINE -->
+  <div class="card">
+    <h3>Add Medicine</h3>
+
+    <input type="text" id="medName" placeholder="Medicine Name">
+    <input type="number" id="medQty" placeholder="Quantity">
+    <input type="date" id="medMfg" placeholder="Manufacturing Date">
+    <input type="date" id="medExpiry" placeholder="Expiry Date">
+    <input type="text" id="medUses" placeholder="Uses (for patient)">
+
+    <button class="add-btn" onclick="addMedicine()">Add Medicine</button>
+  </div>
+
+  <!-- MEDICINE LIST -->
+  <div class="card">
+    <h3>Medicine List</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Medicine Name</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>QR</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="medicineTable">
+        <!-- JS loads rows -->
+      </tbody>
+    </table>
+  </div>
+
+  <!-- QR SECTION -->
+  <div class="card" id="qrSection" style="display:none;">
+    <h3>Patient QR Code</h3>
+    <div id="qrcode"></div>
+    <br>
+    <button class="qr-btn" onclick="downloadQR()">Download QR</button>
+  </div>
+
+  <!-- LINK TO JS -->
+  <script src="js/pharmacist.js"></script>
+
+</body>
+</html>

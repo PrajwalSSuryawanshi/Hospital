@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background-color: #eef2f5;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    select {
+      padding: 8px;
+      width: 280px;
+      margin-top: 10px;
+    }
+
+    .alert-box {
+      background-color: #fff3cd;
+      color: #856404;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      display: none;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f4f4f4;
+    }
+
+    .ok {
+      background-color: #d4edda;
+      color: #155724;
+      font-weight: bold;
+    }
+
+    .low {
+      background-color: #f8d7da;
+      color: #721c24;
+      font-weight: bold;
+    }
+
+    .out {
+      background-color: #f5c6cb;
+      color: #721c24;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="card">
+    <h2>Admin Dashboard</h2>
+
+    <label><b>Select Hospital</b></label><br>
+    <select id="hospitalSelect" onchange="loadMedicines()">
+      <option value="SMC Civil Hospital">SMC Civil Hospital</option>
+      <option value="SMC Maternity Hospital">SMC Maternity Hospital</option>
+      <option value="SMC Trauma Hospital">SMC Trauma Hospital</option>
+    </select>
+  </div>
+
+  <!-- ALERT -->
+  <div class="card">
+    <div id="lowStockAlert" class="alert-box">
+      ⚠️ Alerts (Stock / Expiry): <span id="lowCount">0</span>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card">
+    <h3>Medicine Inventory</h3>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Medicine Name</th>
+          <th>Quantity</th>
+          <th>Stock Status</th>
+          <th>Expiry Status</th>
+        </tr>
+      </thead>
+      <tbody id="adminTable">
+        <!-- JS loads data -->
+      </tbody>
+    </table>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
